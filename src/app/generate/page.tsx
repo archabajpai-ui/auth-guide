@@ -187,7 +187,7 @@ export default function GeneratePage() {
                   OAuth setup guide
                 </span>
                 <span className="rounded-full bg-green-50 px-3 py-1 text-sm text-green-700">
-                  {guide.confidence} confidence
+                  AI confidence: {guide.confidence}
                 </span>
               </div>
 
