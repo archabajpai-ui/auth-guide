@@ -55,7 +55,7 @@ The current application directory includes:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/auth-guide.git
+git clone https://github.com/archabajpai-ui/auth-guide.git
 ```
 
 Navigate to the project directory:
