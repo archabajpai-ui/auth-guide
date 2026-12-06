@@ -55,7 +55,7 @@ The current application directory includes:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/auth-guide.git
+git clone https://github.com/archabajpai-ui/auth-guide.git
 ```
 
 Navigate to the project directory:
@@ -104,33 +104,30 @@ npm run build
 
 ## Project Structure
 
-```text
-auth-guide/
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── generate/
-│   │   │       └── route.ts
-│   │   ├── apps/
-│   │   │   └── [slug]/
-│   │   │       └── page.tsx
-│   │   ├── generate/
-│   │   │   └── page.tsx
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   └── data/
-│       └── guides/
-│           ├── gmail.ts
-│           ├── slack.ts
-│           ├── github.ts
-│           ├── notion.ts
-│           └── jira.ts
-├── public/
-├── .env.local
-├── package.json
-└── README.md
-```
+    auth-guide/
+    ├── src/
+    │   ├── app/
+    │   │   ├── api/
+    │   │   │   └── generate/
+    │   │   │       └── route.ts
+    │   │   ├── apps/
+    │   │   │   └── [slug]/
+    │   │   │       └── page.tsx
+    │   │   ├── generate/
+    │   │   │   └── page.tsx
+    │   │   ├── layout.tsx
+    │   │   ├── page.tsx
+    │   │   └── globals.css
+    │   └── data/
+    │       └── guides/
+    │           ├── gmail.ts
+    │           ├── slack.ts
+    │           ├── github.ts
+    │           ├── notion.ts
+    │           └── jira.ts
+    ├── public/
+    ├── package.json
+    └── README.md
 
 ## AI-Powered Guide Generation
 

@@ -30,7 +30,8 @@ type OAuthGuide = {
 };
 
 type GenerateResponse = {
-  status?: "verified" | "ambiguous" | "not_found";
+  status?: "success" | "ambiguous" | "not_found";
+  guideStatus?: "ai_generated_unverified";
   guide?: OAuthGuide | null;
   message?: string;
   error?: string;
@@ -74,7 +75,10 @@ export default function GeneratePage() {
         throw new Error(data.error || "Something went wrong.");
       }
 
-      if (data.status !== "verified") {
+      if (
+        data.status !== "success" ||
+        data.guideStatus !== "ai_generated_unverified"
+      ) {
         throw new Error(data.message || "Unable to verify the application.");
       }
 
@@ -169,6 +173,11 @@ export default function GeneratePage() {
 
         {guide && (
           <section className="mt-8 space-y-6">
+            <p className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              AI-generated guide. Please verify permissions and instructions
+              against the official documentation before implementation.
+            </p>
+
             <div className="rounded-xl border bg-white p-6">
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-sm font-medium text-gray-500">

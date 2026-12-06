@@ -237,11 +237,27 @@ export async function POST(request: Request) {
     const guide = JSON.parse(response.text);
 
     return NextResponse.json({
-      status: "verified",
+      status: "success",
+      guideStatus: "ai_generated_unverified",
       guide,
     });
   } catch (error) {
     console.error("Guide generation failed:", error);
+
+    const message =
+      error instanceof Error ? error.message : String(error);
+
+    if (
+      message.includes("429") ||
+      message.includes("RESOURCE_EXHAUSTED")
+    ) {
+      return NextResponse.json(
+        {
+          error: "AI guide generation is temporarily unavailable due to API limits. Please try again later.",
+        },
+        { status: 429 }
+      );
+    }
 
     return NextResponse.json(
       { error: "Unable to generate the guide. Please try again." },

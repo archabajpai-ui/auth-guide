@@ -15,8 +15,8 @@ export const slackGuide = {
   useCases: [
     {
       id: "read",
-      label: "Read messages",
-      description: "Read messages and channel information the app is allowed to access.",
+      label: "Read public channel messages",
+      description: "Read messages and channel information in public channels the app can access.",
       scopes: [
         {
           name: "channels:read",
