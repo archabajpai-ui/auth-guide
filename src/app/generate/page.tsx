@@ -37,6 +37,83 @@ type GenerateResponse = {
   error?: string;
 };
 
+function createDemoGuide(appName: string, useCase: string): OAuthGuide {
+  return {
+    appName,
+    summary:
+      "This is an illustrative OAuth setup preview. Provider-specific configuration and permissions have not been researched or verified.",
+    prerequisites: [
+      "An account with the application provider",
+      "Access to its developer portal, if available",
+      "A registered application and redirect URI, if supported",
+    ],
+    steps: [
+      {
+        title: "Register your application",
+        explanation:
+          "Most OAuth integrations require an application registration with the provider.",
+        action:
+          "Locate the provider's developer portal and check its application registration requirements.",
+        code: "",
+        warning: "The exact registration process depends on the provider.",
+      },
+      {
+        title: "Configure the authorization flow",
+        explanation:
+          "OAuth providers define authorization endpoints, redirect URIs and token exchange requirements.",
+        action:
+          "Consult the provider's official OAuth documentation before configuring these values.",
+        code: "",
+        warning: "Do not assume OAuth endpoints or token formats.",
+      },
+      {
+        title: "Choose the required permissions",
+        explanation: `Your intended use case is: ${useCase}.`,
+        action:
+          "Identify the minimum permissions required for this use case in the provider's official documentation.",
+        code: "",
+        warning: "No provider-specific permissions have been verified in this demo.",
+      },
+      {
+        title: "Test the integration",
+        explanation:
+          "Test the authorization flow and confirm that the application receives the expected access.",
+        action:
+          "Use a test account and verify authorization, redirect handling and token behaviour.",
+        code: "",
+        warning: "Never expose client secrets or access tokens.",
+      },
+    ],
+    troubleshooting: [
+      {
+        problem: "Redirect URI mismatch",
+        cause: "The configured redirect URI may differ from the registered URI.",
+        solution:
+          "Compare both values and follow the provider's exact URI requirements.",
+      },
+      {
+        problem: "Insufficient permissions",
+        cause:
+          "The granted permissions may not cover the requested operation.",
+        solution: "Review the provider's official permission documentation.",
+      },
+    ],
+    sources: [
+      {
+        title: "OAuth 2.0 Authorization Framework (RFC 6749)",
+        url: "https://www.rfc-editor.org/rfc/rfc6749",
+        supports:
+          "General OAuth 2.0 protocol concepts, not provider-specific configuration.",
+      },
+    ],
+    confidence: "Low",
+    limitations: [
+      "Illustrative demo only; not live AI research.",
+      "Provider-specific endpoints, permissions and setup instructions remain unverified.",
+    ],
+  };
+}
+
 export default function GeneratePage() {
   const useCases = [
     "Read data",
@@ -50,6 +127,7 @@ export default function GeneratePage() {
   const [guide, setGuide] = useState<OAuthGuide | null>(null);
   const [error, setError] = useState("");
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
+  const [isDemoPreview, setIsDemoPreview] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -59,6 +137,7 @@ export default function GeneratePage() {
     setLoading(true);
     setGuide(null);
     setError("");
+    setIsDemoPreview(false);
 
     try {
       const response = await fetch("/api/generate", {
@@ -70,6 +149,16 @@ export default function GeneratePage() {
       });
 
       const data: GenerateResponse = await response.json();
+
+      if (response.status === 429) {
+        setGuide(createDemoGuide(appName.trim(), useCase));
+        setIsDemoPreview(true);
+        setError(
+          "Gemini API quota is temporarily unavailable. You're viewing an illustrative demo, not a live AI-generated guide."
+        );
+        setCompletedSteps([]);
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(data.error || "Something went wrong.");
@@ -172,13 +261,22 @@ export default function GeneratePage() {
           </p>
         )}
 
-        {error && <p className="mt-6 text-sm text-red-600">{error}</p>}
+        {error && (
+          <p
+            className={`mt-6 text-sm ${
+              isDemoPreview ? "text-amber-800" : "text-red-600"
+            }`}
+          >
+            {error}
+          </p>
+        )}
 
         {guide && (
           <section className="mt-8 space-y-6">
             <p className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-              AI-generated guide. Please verify permissions and instructions
-              against the official documentation before implementation.
+              {isDemoPreview
+                ? "DEMO PREVIEW — Illustrative OAuth workflow only. This is not live AI research or verified application-specific guidance."
+                : "AI-generated guide. Please verify permissions and instructions against official documentation before implementation."}
             </p>
 
             <div className="rounded-xl border bg-white p-6">
@@ -187,7 +285,9 @@ export default function GeneratePage() {
                   OAuth setup guide
                 </span>
                 <span className="rounded-full bg-green-50 px-3 py-1 text-sm text-green-700">
-                  AI confidence: {guide.confidence}
+                  {isDemoPreview
+                    ? "Illustrative example"
+                    : `AI confidence: ${guide.confidence}`}
                 </span>
               </div>
 
