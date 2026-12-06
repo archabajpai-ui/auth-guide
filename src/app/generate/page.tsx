@@ -87,6 +87,9 @@ export default function GeneratePage() {
       }
 
       setGuide(data.guide);
+      setError(
+        "AI-generated guide. Please verify permissions and instructions against official documentation before implementation."
+      );
       setCompletedSteps([]);
     } catch (err) {
       setError(
